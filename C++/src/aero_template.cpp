@@ -1,6 +1,7 @@
 #include "aero_template.hpp"
 
 #include <Eigen/Core>
+#include <cmath>
 
 Eigen::Vector3d aero_template(
   const double alpha,
@@ -12,7 +13,7 @@ Eigen::Vector3d aero_template(
   constexpr double CY_beta = 0.1;
   constexpr double CL_alpha = 5.5;
 
-  double CD = CD0 + CD_alpha * alpha;
+  double CD = std::abs(CD0 + CD_alpha * alpha);
   double CY = CY_beta * beta;
   double CL = CL_alpha * alpha;
 

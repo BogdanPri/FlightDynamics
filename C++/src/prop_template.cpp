@@ -2,6 +2,7 @@
 #include "prop_template.hpp"
 
 #include <Eigen/Core>
+#include <cmath>
 
 Eigen::Vector2d prop_template(
   const double throttle,
@@ -15,7 +16,7 @@ Eigen::Vector2d prop_template(
   const double p_atm = atmov(0);
 
   double T = std::max(
-    0.0, n_eng * (F_vac * throttle + p_atm * vehicle.Ae)
+    0.0, n_eng * (F_vac * throttle - p_atm * vehicle.Ae)
   );
 
   double m_dot = n_eng * m_dot_max * throttle;

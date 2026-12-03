@@ -149,7 +149,7 @@ Eigen::VectorXd dynamics_6DOF_ECEF(
   // ================================================================== //
 
   dxdt.segment<3>(3) =
-    g_E + a_cor_E + a_centr_E + R_EB * (F_aero_B + F_prop_B) / m;
+    g_E + a_cor_E + a_centr_E + R_EB.transpose() * (F_aero_B + F_prop_B) / m;
 
   // ================================================================== //
   //                       QUATERNION DERIVATIVE                        //

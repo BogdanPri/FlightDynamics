@@ -63,7 +63,7 @@ namespace Const {
     ////////////////////////// - AIR PHYSICAL CONSTANTS - //////////////////////////
 
     inline constexpr double M     = 0.0289644; // Molar mass of Earth's air [kg/mol]
-    inline constexpr double R_sp  = R_gas * M; // Specific gas constant for dry air [J/(kg·K)]
+    inline constexpr double R_sp  = R_gas / M; // Specific gas constant for dry air [J/(kg·K)]
     inline constexpr double gamma = 1.4;       // Heat capacity ratio for air [-]
 } // namespace Const
 
