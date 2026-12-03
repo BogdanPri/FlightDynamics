@@ -1,0 +1,2 @@
+/usr/bin/ar qc libflight_dynamics.a CMakeFiles/flight_dynamics.dir/src/aero_template.cpp.o CMakeFiles/flight_dynamics.dir/src/atmo_template.cpp.o CMakeFiles/flight_dynamics.dir/src/dynamics_6DOF_ECEF.cpp.o CMakeFiles/flight_dynamics.dir/src/gravity_J4_ECEF.cpp.o CMakeFiles/flight_dynamics.dir/src/prop_template.cpp.o CMakeFiles/flight_dynamics.dir/src/wind_template.cpp.o
+/usr/bin/ranlib libflight_dynamics.a

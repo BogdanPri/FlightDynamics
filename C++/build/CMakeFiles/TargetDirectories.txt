@@ -1,0 +1,5 @@
+/home/bogdan/Documents/dev/project/FlightDynamics/C++/build/CMakeFiles/flight_dynamics.dir
+/home/bogdan/Documents/dev/project/FlightDynamics/C++/build/CMakeFiles/compute_dynamics.dir
+/home/bogdan/Documents/dev/project/FlightDynamics/C++/build/CMakeFiles/solve_ode.dir
+/home/bogdan/Documents/dev/project/FlightDynamics/C++/build/CMakeFiles/edit_cache.dir
+/home/bogdan/Documents/dev/project/FlightDynamics/C++/build/CMakeFiles/rebuild_cache.dir
