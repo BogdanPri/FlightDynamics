@@ -23,10 +23,10 @@ const Eigen::Vector<double, 14> x0{
   20.0,
   0.0,
   // q
-  1.0,
   0.0,
+  0.7071,
   0.0,
-  0.0,
+  0.7071,
   // H_B
   0.0,
   0.0,
@@ -75,7 +75,7 @@ int main() {
     return 1;
   }
 
-  file << "x,y,z,vx,vy,vz,qx,qy,qz,qw,Hx,Hy,Hz,m\n";
+  file << "t,x,y,z,vx,vy,vz,qx,qy,qz,qw,Hx,Hy,Hz,m\n";
   file << std::setprecision(17);
 
 
@@ -85,9 +85,12 @@ int main() {
 
   Eigen::Vector<double, 14> dxdt;
   Eigen::Vector<double, 14> x_n;
-  double t = t0;
+  Eigen::Vector<double, N> t_int;
+  t_int(0) = t0;
 
-  constexpr double h = (tf - t0) / N;
+  double t;
+
+  constexpr double h = (tf - t0) / (N-1);
 
   Eigen::Matrix<double, 14, N> X =
     Eigen::Matrix<double, 14, N>::Zero();
@@ -95,20 +98,22 @@ int main() {
   X.col(0) = x0;
 
   for (int n = 0; n < N-1; n++) {
-    t = t + h;
+    t = t_int(n);
     x_n = X.col(n);
     dxdt = dynamics_6DOF_ECEF(t, x_n, u, params);
-    X.col(n+1) = x_n - h * dxdt;
+    X.col(n+1) = x_n + h * dxdt;
+    t_int(n+1) = t + h;
   }
 
   // std::cout << X << "\n";
 
   for (Eigen::Index j = 0; j < X.cols(); ++j) {
-    for (Eigen::Index i = 0; i < X.rows(); ++i) {
-      if (i > 0) {
-        file << ',';
-      }
 
+    file << t_int(j);
+
+    for (Eigen::Index i = 0; i < X.rows(); ++i) {
+
+      file << ',';
       file << X(i,j);
     }
     file << '\n';
