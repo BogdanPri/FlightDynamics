@@ -98,15 +98,15 @@ if isempty(C)
     C.c     = 299792458.0;    % Speed of light [m/s]
     C.T_abs = 273.15;         % Absolute temperature [K] [4]
     C.kB    = 1.3806488e-23;  % Boltzmann constant [J/K] [5]
-    C.sb    = 5.670373e-8;    % Stefan-Boltzmann constant [W/m²·K⁴] [5]
+    C.sb    = 5.670373e-8;    % Stefan-Boltzmann constant [W/(m²·K⁴)] [5]
     C.NA    = 6.02214076e23;  % Avogadro's number [1/mol]
     C.R_gas = C.NA * C.kB;    % Universal gas constant [J/(K·mol)] [4]
 
     %%%%%%%%%%%%%%%%%%%%% - AIR PHYSICAL CONSTANTS - %%%%%%%%%%%%%%%%%%%%%%
 
-    C.M     = 0.0289644;      % Molar mass of Earth's air [kg/mol]
-    C.gamma = 1.4;            % Heat capacity ratio for air [-]
-    C.R_sp  = C.R_gas / C.M;  % Specific gas constant for dry air [J/(kg·K)]
+    C.M_air = 0.0289644;         % Molar mass of Earth's air [kg/mol]
+    C.gamma = 1.4;               % Heat capacity ratio for air [-]
+    C.R_sp  = C.R_gas / C.M_air; % Specific gas constant for dry air [J/(kg·K)]
 
     %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 end
